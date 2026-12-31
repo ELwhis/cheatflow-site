@@ -122,6 +122,20 @@
     .btn-secondary:hover {
       background: rgba(255, 255, 255, 0.10); border-color: var(--border-strong);
     }
+    .btn-portal {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 15px 24px; border-radius: 14px; cursor: pointer;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(139, 92, 246, 0.22));
+      border: 1px solid rgba(129, 140, 248, 0.55);
+      color: #eef2ff; font-weight: 700; font-size: 15px; transition: 0.18s;
+      box-shadow: 0 8px 26px rgba(99, 102, 241, 0.18);
+    }
+    .btn-portal:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.34), rgba(139, 92, 246, 0.34));
+      border-color: rgba(165, 180, 252, 0.85);
+      box-shadow: 0 12px 32px rgba(99, 102, 241, 0.30);
+    }
     .meta-strip {
       display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap;
       color: var(--muted); font-size: 13.5px; margin-top: 10px;
@@ -228,6 +242,7 @@
         <a href="#showcase" class="nav-link hide-sm" data-i18n="navGallery">Önizlemeler</a>
         <a href="#features" class="nav-link hide-sm" data-i18n="navFeatures">Özellikler</a>
         <a href="#install" class="nav-link hide-sm" data-i18n="navInstall">Kurulum</a>
+        <a href="https://portal-cf9x.cheatflow.xyz" target="_blank" rel="noopener noreferrer" class="nav-link" style="color:#a5b4fc;" data-i18n="navPortal">Orijinal Site</a>
         <a href="https://discord.gg/FrDHRkzHn" target="_blank" rel="noopener noreferrer" class="nav-link">Discord</a>
         <button id="langToggle" class="lang-btn" type="button">EN / TR</button>
       </nav>
@@ -238,7 +253,7 @@
     <section class="hero">
       <div class="status-pill">
         <span class="status-dot"></span>
-        <span data-i18n="statusOnline">7/24 Aktif Resmi İndirme Sunucusu • GitHub CDN</span>
+        <span data-i18n="statusOnline">7/24 Aktif Resmi İndirme Sunucusu</span>
       </div>
       <h1>
         <span data-i18n="heroTitle1">CF MOD LOADER</span><br />
@@ -252,6 +267,10 @@
         <a id="mainDownloadBtn" class="btn-primary" href="https://github.com/ELwhis/CHEAT-FLOW-MOD-LOADER/releases/download/cheatflow-mod-loader/CFModLoader_Setup.exe">
           <span>⬇</span>
           <span data-i18n="btnDownload">CF Mod Loader'ı Ücretsiz İndir</span>
+        </a>
+        <a id="portalBtn" class="btn-portal" href="https://portal-cf9x.cheatflow.xyz" target="_blank" rel="noopener noreferrer">
+          <span>🌐</span>
+          <span data-i18n="btnPortal">Orijinal Siteye Gir</span>
         </a>
         <a class="btn-secondary" href="https://discord.gg/FrDHRkzHn" target="_blank" rel="noopener noreferrer">
           <span>💬</span>
@@ -368,7 +387,7 @@
 
   <footer>
     <div class="container">
-      <p>© 2026 <strong>CheatFlow</strong> (<a href="https://cheatflow.xyz">cheatflow.xyz</a>) • <a href="https://github.com/ELwhis/CHEAT-FLOW-MOD-LOADER" target="_blank" rel="noopener noreferrer">GitHub Releases</a> • <a href="https://discord.gg/FrDHRkzHn" target="_blank" rel="noopener noreferrer">Discord</a></p>
+      <p>© 2026 <strong>CheatFlow</strong> (<a href="https://cheatflow.xyz">cheatflow.xyz</a>) • <a href="https://portal-cf9x.cheatflow.xyz" target="_blank" rel="noopener noreferrer" data-i18n="navPortal">Orijinal Site</a> • <a href="https://github.com/ELwhis/CHEAT-FLOW-MOD-LOADER" target="_blank" rel="noopener noreferrer">GitHub Releases</a> • <a href="https://discord.gg/FrDHRkzHn" target="_blank" rel="noopener noreferrer">Discord</a></p>
       <p style="margin-top:6px;font-size:12px;opacity:.75;" data-i18n="footerNote">Tüm içerikler yalnızca BeamNG.drive oyun içi sanal mod paketleridir.</p>
     </div>
   </footer>
@@ -377,11 +396,11 @@
     const FALLBACK_DL = "https://github.com/ELwhis/CHEAT-FLOW-MOD-LOADER/releases/download/cheatflow-mod-loader/CFModLoader_Setup.exe";
     const I18N = {
       tr: {
-        navGallery: "Önizlemeler", navFeatures: "Özellikler", navInstall: "Kurulum",
-        statusOnline: "7/24 Aktif Resmi İndirme Sunucusu • GitHub CDN",
+        navGallery: "Önizlemeler", navFeatures: "Özellikler", navInstall: "Kurulum", navPortal: "Orijinal Site",
+        statusOnline: "7/24 Aktif Resmi İndirme Sunucusu",
         heroTitle1: "CF MOD LOADER", heroTitle2: "TÜM MODLAR TEK TIKLA, ÜCRETSİZ",
         heroSub: "AN602 Tsar Bomba, Ivy Mike, Gerçek 3B Hacimsel Nükleer Patlama Motoru ve 70+ BeamNG.drive mod paketini reklamsız, temiz ve anında kurulumla ücretsiz indirin.",
-        btnDownload: "CF Mod Loader'ı Ücretsiz İndir", btnDiscord: "Discord'a Katıl", btnCopy: "cheatflow.xyz Kopyala",
+        btnDownload: "CF Mod Loader'ı Ücretsiz İndir", btnPortal: "Orijinal Siteye Gir", btnDiscord: "Discord'a Katıl", btnCopy: "cheatflow.xyz Kopyala",
         metaVersion: "Sürüm", metaDownloads: "İndirme", metaFree: "%100 Ücretsiz", metaNoAds: "Reklamsız Tam Paket",
         galleryTitle: "CF Mod Loader — Canlı Uygulama Önizlemesi",
         gallerySub: "BeamNG.drive, ETS 2, ATS ve GTA V modlarını tek tıkla kuran arayüzü 1080p 60 FPS akıcılıkla izleyin",
@@ -403,11 +422,11 @@
         copied: "Kopyalandı! (cheatflow.xyz)"
       },
       en: {
-        navGallery: "Showcase", navFeatures: "Features", navInstall: "Install",
-        statusOnline: "24/7 Official Download Server • GitHub CDN",
+        navGallery: "Showcase", navFeatures: "Features", navInstall: "Install", navPortal: "Original Site",
+        statusOnline: "24/7 Official Download Server",
         heroTitle1: "CF MOD LOADER", heroTitle2: "ALL 70+ MODS, 1-CLICK & FREE",
         heroSub: "Download AN602 Tsar Bomba, Ivy Mike, our True 3D Volumetric Nuclear Explosion Engine, and 70+ BeamNG.drive mods completely free and ad-free.",
-        btnDownload: "Download CF Mod Loader Free", btnDiscord: "Join Discord", btnCopy: "Copy cheatflow.xyz",
+        btnDownload: "Download CF Mod Loader Free", btnPortal: "Enter Original Website", btnDiscord: "Join Discord", btnCopy: "Copy cheatflow.xyz",
         metaVersion: "Version", metaDownloads: "Downloads", metaFree: "100% Free", metaNoAds: "Ad-Free Full Pack",
         galleryTitle: "CF Mod Loader — Live App Preview",
         gallerySub: "Watch the 1080p 60 FPS interface for 1-click BeamNG.drive, ETS 2, ATS, and GTA V mod installation",
