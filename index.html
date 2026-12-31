@@ -128,7 +128,7 @@
     }
     .meta-strip strong { color: var(--text); }
 
-    /* Showcase Gallery */
+    /* Video Showcase */
     .section { padding: 48px 0; }
     .section-head { text-align: center; margin-bottom: 30px; }
     .section-head h2 {
@@ -137,22 +137,35 @@
     }
     .section-head p { color: var(--muted); font-size: 15.5px; }
 
-    .gallery {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+    .video-stage {
+      position: relative;
+      max-width: 1040px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #05070c;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 42px rgba(255, 160, 32, 0.14);
     }
-    .shot-card {
-      position: relative; overflow: hidden; border-radius: var(--radius);
-      border: 1px solid var(--border); background: var(--bg-card);
-      transition: transform 0.22s, border-color 0.22s;
+    .video-stage video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #05070c;
     }
-    .shot-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
-    .shot-card img {
-      display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+    .video-bar {
+      padding: 14px 20px;
+      background: var(--bg-card);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .shot-cap {
-      padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .shot-cap strong { font-size: 15px; }
+    .video-bar strong { font-size: 15.5px; }
+    .video-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .shot-tag {
       font-size: 11.5px; font-weight: 700; color: var(--gold);
       background: rgba(255, 190, 48, 0.12); padding: 4px 10px; border-radius: 999px;
@@ -215,7 +228,7 @@
         <a href="#showcase" class="nav-link hide-sm" data-i18n="navGallery">Önizlemeler</a>
         <a href="#features" class="nav-link hide-sm" data-i18n="navFeatures">Özellikler</a>
         <a href="#install" class="nav-link hide-sm" data-i18n="navInstall">Kurulum</a>
-        <a href="https://discord.gg/zqVaVZFQZ" target="_blank" rel="noopener noreferrer" class="nav-link">Discord</a>
+        <a href="https://discord.gg/FrDHRkzHn" target="_blank" rel="noopener noreferrer" class="nav-link">Discord</a>
         <button id="langToggle" class="lang-btn" type="button">EN / TR</button>
       </nav>
     </div>
@@ -240,7 +253,7 @@
           <span>⬇</span>
           <span data-i18n="btnDownload">CF Mod Loader'ı Ücretsiz İndir</span>
         </a>
-        <a class="btn-secondary" href="https://discord.gg/zqVaVZFQZ" target="_blank" rel="noopener noreferrer">
+        <a class="btn-secondary" href="https://discord.gg/FrDHRkzHn" target="_blank" rel="noopener noreferrer">
           <span>💬</span>
           <span data-i18n="btnDiscord">Discord'a Katıl</span>
         </a>
@@ -262,36 +275,28 @@
 
     <section id="showcase" class="section">
       <div class="section-head">
-        <h2 data-i18n="galleryTitle">Gerçek Oyun İçi 1080p Görüntüler</h2>
-        <p data-i18n="gallerySub">BeamNG.drive 0.41 içinde canlı kaydedilmiş gerçek 3B hacimsel patlama motoru ve 4K PBR modeller</p>
+        <h2 data-i18n="galleryTitle">CF Mod Loader — Canlı Uygulama Önizlemesi</h2>
+        <p data-i18n="gallerySub">BeamNG.drive, ETS 2, ATS ve GTA V modlarını tek tıkla kuran arayüzü 1080p 60 FPS akıcılıkla izleyin</p>
       </div>
-      <div class="gallery">
-        <div class="shot-card">
-          <img src="showcase_tsar.jpg" alt="AN602 RDS-220 Tsar Bomba 4K PBR" loading="lazy" />
-          <div class="shot-cap">
-            <strong>AN602 RDS-220 Tsar Bomba</strong>
-            <span class="shot-tag">4K PBR • 50 MT</span>
-          </div>
-        </div>
-        <div class="shot-card">
-          <img src="showcase_solar.jpg" alt="SOLAR 3D Volumetric Nuclear Mushroom Cloud" loading="lazy" />
-          <div class="shot-cap">
-            <strong data-i18n="shotSolar">SOLAR — 3B Stratosferik Mantar Bulutu</strong>
-            <span class="shot-tag">CFVol3D • 60 FPS</span>
-          </div>
-        </div>
-        <div class="shot-card">
-          <img src="showcase_city.jpg" alt="CITY Volcanic Dark Smoke and Crimson Flames" loading="lazy" />
-          <div class="shot-cap">
-            <strong data-i18n="shotCity">CITY — Kükreyen Kızıl Alev &amp; Volkanik Duman</strong>
-            <span class="shot-tag">3D RAYMARCH</span>
-          </div>
-        </div>
-        <div class="shot-card">
-          <img src="showcase_trinity.jpg" alt="TRINITY & SOLAR Dual 3D Inter-Cloud Shadows" loading="lazy" />
-          <div class="shot-cap">
-            <strong data-i18n="shotTrinity">TRINITY — Güneş &amp; Bulutlar Arası 3B Gölge</strong>
-            <span class="shot-tag">360° GERÇEK 3B</span>
+      <div class="video-stage">
+        <video
+          id="showcaseVideo"
+          src="showcase_demo.mp4"
+          poster="showcase_poster.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+          preload="auto"
+        >
+          Tarayıcınız HTML5 video oynatmayı desteklemiyor.
+        </video>
+        <div class="video-bar">
+          <strong data-i18n="videoCapTitle">CF Mod Loader — Tek Tıkla Mod Keşfet, Kur &amp; Yönet</strong>
+          <div class="video-badges">
+            <span class="shot-tag">1080p • 60 FPS</span>
+            <span class="shot-tag">BeamNG • ETS 2 • GTA V</span>
           </div>
         </div>
       </div>
@@ -363,7 +368,7 @@
 
   <footer>
     <div class="container">
-      <p>© 2026 <strong>CheatFlow</strong> (<a href="https://cheatflow.xyz">cheatflow.xyz</a>) • <a href="https://github.com/ELwhis/CHEAT-FLOW-MOD-LOADER" target="_blank" rel="noopener noreferrer">GitHub Releases</a> • <a href="https://discord.gg/zqVaVZFQZ" target="_blank" rel="noopener noreferrer">Discord</a></p>
+      <p>© 2026 <strong>CheatFlow</strong> (<a href="https://cheatflow.xyz">cheatflow.xyz</a>) • <a href="https://github.com/ELwhis/CHEAT-FLOW-MOD-LOADER" target="_blank" rel="noopener noreferrer">GitHub Releases</a> • <a href="https://discord.gg/FrDHRkzHn" target="_blank" rel="noopener noreferrer">Discord</a></p>
       <p style="margin-top:6px;font-size:12px;opacity:.75;" data-i18n="footerNote">Tüm içerikler yalnızca BeamNG.drive oyun içi sanal mod paketleridir.</p>
     </div>
   </footer>
@@ -378,11 +383,9 @@
         heroSub: "AN602 Tsar Bomba, Ivy Mike, Gerçek 3B Hacimsel Nükleer Patlama Motoru ve 70+ BeamNG.drive mod paketini reklamsız, temiz ve anında kurulumla ücretsiz indirin.",
         btnDownload: "CF Mod Loader'ı Ücretsiz İndir", btnDiscord: "Discord'a Katıl", btnCopy: "cheatflow.xyz Kopyala",
         metaVersion: "Sürüm", metaDownloads: "İndirme", metaFree: "%100 Ücretsiz", metaNoAds: "Reklamsız Tam Paket",
-        galleryTitle: "Gerçek Oyun İçi 1080p Görüntüler",
-        gallerySub: "BeamNG.drive 0.41 içinde canlı kaydedilmiş gerçek 3B hacimsel patlama motoru ve 4K PBR modeller",
-        shotSolar: "SOLAR — 3B Stratosferik Mantar Bulutu",
-        shotCity: "CITY — Kükreyen Kızıl Alev & Volkanik Duman",
-        shotTrinity: "TRINITY — Güneş & Bulutlar Arası 3B Gölge",
+        galleryTitle: "CF Mod Loader — Canlı Uygulama Önizlemesi",
+        gallerySub: "BeamNG.drive, ETS 2, ATS ve GTA V modlarını tek tıkla kuran arayüzü 1080p 60 FPS akıcılıkla izleyin",
+        videoCapTitle: "CF Mod Loader — Tek Tıkla Mod Keşfet, Kur & Yönet",
         featTitle: "Neden CF Mod Loader?",
         featSub: "Demo paketindeki reklam ve 3B yazıları kaldırıp tüm arşive tek tıkla erişin",
         f1Title: "70+ Bomba & Füze", f1Desc: "Tsar Bomba, Ivy Mike, Fat Man, MOAB, FOAB, FAB-500, C4 ve güdümlü füzeler tek pakette.",
@@ -406,11 +409,9 @@
         heroSub: "Download AN602 Tsar Bomba, Ivy Mike, our True 3D Volumetric Nuclear Explosion Engine, and 70+ BeamNG.drive mods completely free and ad-free.",
         btnDownload: "Download CF Mod Loader Free", btnDiscord: "Join Discord", btnCopy: "Copy cheatflow.xyz",
         metaVersion: "Version", metaDownloads: "Downloads", metaFree: "100% Free", metaNoAds: "Ad-Free Full Pack",
-        galleryTitle: "Real In-Game 1080p Captures",
-        gallerySub: "Live BeamNG.drive 0.41 captures of our true 3D volumetric explosion engine & 4K PBR models",
-        shotSolar: "SOLAR — 3D Stratospheric Mushroom Cloud",
-        shotCity: "CITY — Roaring Crimson Fire & Volcanic Smoke",
-        shotTrinity: "TRINITY — Sun & Inter-Cloud 3D Shadows",
+        galleryTitle: "CF Mod Loader — Live App Preview",
+        gallerySub: "Watch the 1080p 60 FPS interface for 1-click BeamNG.drive, ETS 2, ATS, and GTA V mod installation",
+        videoCapTitle: "CF Mod Loader — Discover, Install & Manage Mods in 1 Click",
         featTitle: "Why CF Mod Loader?",
         featSub: "Remove demo ads & 3D promo text and unlock the complete mod library in one click",
         f1Title: "70+ Bombs & Missiles", f1Desc: "Tsar Bomba, Ivy Mike, Fat Man, MOAB, FOAB, FAB-500, C4, and guided missiles in one pack.",
